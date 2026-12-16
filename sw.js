@@ -1,5 +1,5 @@
 /* Servier digital twins service worker. index.html, js, css, json: network first (always fresh when online), cache only offline. Images: cache first. */
-const VERSION = '2026.12.16-2';
+const VERSION = '2026.12.16-3';
 const CACHE = 'servier-twins-' + VERSION;
 const CORE = ['./', 'index.html', 'manifest.json', 'version.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', (e) => {

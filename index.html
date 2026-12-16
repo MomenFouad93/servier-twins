@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#242269"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Digital Twins"><meta name="app-version" content="2026.12.16-2"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#242269"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Digital Twins"><meta name="app-version" content="2026.12.16-3"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Servier Egypt · Digital Twins</title>
 <style>
 :root{--navy:#242269;--navy2:#1B1A4F;--coral:#F55B41;--cyan:#47BFD9;--gold:#FDC300;--green:#91C361;--ink:#0f1033;--glass:rgba(16,18,60,.72);--line:rgba(255,255,255,.14);--rail:64px;--drawer:340px}
@@ -157,7 +157,7 @@ body:not(.shell-ready) #land .card{opacity:.55;cursor:progress}
     <button class="card" data-site="1"><span class="n">1</span><span class="t"><b>Acacia</b><small data-i="manuf">Manufacturing</small></span><span class="go">&#8594;</span></button>
     <button class="card" data-site="2"><span class="n">2</span><span class="t"><b>Les Palmiers</b><small data-i="pack">Packaging and warehouse</small></span><span class="go">&#8594;</span></button>
   </div>
-</div><div id="ver">v2026.12.16-2</div></div>
+</div><div id="ver">v2026.12.16-3</div></div>
 <div id="upd" role="status"><span data-i="upd">A new version is ready</span><button class="go" id="updGo" type="button" data-i="updgo">Update now</button><button class="no" id="updNo" type="button" aria-label="Later">&#10005;</button></div>
 <div id="app">
   <div id="rail">
@@ -82339,7 +82339,7 @@ function buildLeft() {
   h('rooms'); const s = document.createElement('input'); s.id = 'search'; s.placeholder = tr('search'); L.appendChild(s); const rl = document.createElement('div'); rl.id = 'rooms'; L.appendChild(rl);
   const fill = () => { const q = s.value.trim().toLowerCase(); rl.innerHTML = ''; const items = []; for (const r of ROOMS) items.push({ t: r.id + ' ' + r.name, r, fl: r.floor }); for (const r of ADMIN_ROOMS) if (r[0] !== 'A5b') items.push({ t: r[1], adm: r }); for (const o of (DATA.outbuildings || [])) items.push({ t: o.id + ' ' + o.name, ob: o });
     for (const e of PICK) { }
-    for (const it of items) { if (q && !it.t.toLowerCase().includes(q)) continue; const d = document.createElement('div'); d.innerHTML = '<span>' + it.t + '</span><small>' + (it.fl ? tr(it.fl) : it.adm ? 'Admin' : 'Site') + '</small>'; d.onclick = () => focusItem(it); rl.appendChild(d); if (rl.children.length > 90) break; } };
+    for (const it of items) { if (q && !(it.t + ' ' + (window.__trSearch ? window.__trSearch(it.t) : '')).toLowerCase().includes(q)) continue; const d = document.createElement('div'); d.innerHTML = '<span>' + it.t + '</span><small>' + (it.fl ? tr(it.fl) : it.adm ? 'Admin' : 'Site') + '</small>'; d.onclick = () => focusItem(it); rl.appendChild(d); if (rl.children.length > 90) break; } };
   s.oninput = fill; fill(); renderPresets();
 }
 function buildTop() {
@@ -82410,7 +82410,7 @@ function updateWalk(dt) {
   const k = walk.keys; const sp = (k['ShiftLeft'] || k['ShiftRight'] ? 5.5 : 2.8) * dt; let fx = 0, fz = 0;
   const sy = Math.sin(walk.yaw), cy = Math.cos(walk.yaw);
   if (k['KeyW'] || k['ArrowUp']) { fx += sy; fz += cy; } if (k['KeyS'] || k['ArrowDown']) { fx -= sy; fz -= cy; } if (k['KeyA'] || k['ArrowLeft']) { fx += cy; fz -= sy; } if (k['KeyD'] || k['ArrowRight']) { fx -= cy; fz += sy; }
-  const l = Math.hypot(fx, fz); if (l > 0) { fx = fx / l * sp; fz = fz / l * sp; if (walkCollide(walk.x + fx, walk.z)) walk.x += fx; if (walkCollide(walk.x, walk.z + fz)) walk.z += fz; }
+  const l = Math.hypot(fx, fz); if (l > 0) { fx = fx / l * sp; fz = fz / l * sp; const stk = !walkCollide(walk.x, walk.z); if (stk || walkCollide(walk.x + fx, walk.z)) walk.x += fx; if (stk || walkCollide(walk.x, walk.z + fz)) walk.z += fz; }
   // floor transitions at the doorways
   if (walk.floor === 'out' && walk.x > -0.3 && walk.x < 45.3 && walk.z > -0.3 && walk.z < 32.5) walk.floor = 'gf'; else if (walk.floor === 'gf' && (walk.x < -0.4 || walk.x > 45.4 || walk.z < -0.4 || walk.z > 32.6)) walk.floor = 'out';
   walk.y = walk.floor === 'ff' ? 4.8 : 0;
@@ -82696,7 +82696,7 @@ const VIEWS = [
   { k: 'v_fire', pre: 'p_all', labels: 0, lay: { l_fire: 1, l_exit: 1, l_traf: 1 }, o: [22, 1, 14, 0.8, 0.9, 100] },
   { k: 'w_corr', pre: 'p_all', walk: [12.6, 8.3, 'gf', Math.PI / 2] },
   { k: 'w_gran', pre: 'p_all', walk: [13.3, 4.9, 'gf', 1.58] },
-  { k: 'w_comp', pre: 'p_all', walk: [30.4, 6.4, 'gf', 2.275] },
+  { k: 'w_comp', pre: 'p_all', walk: [31.0, 6.5, 'gf', 2.275] },
   { k: 'w_qc', pre: 'p_ff', walk: [31, 30, 'ff', 1.75] },
   { k: 'w_dir', pre: 'p_ff', walk: [4.2, 6.0, 'ff', -2.573] },
   { k: 'w_adm', pre: 'p_all', walk: [-16.5, -6.0, 'out', -0.46] }
@@ -164239,7 +164239,7 @@ function updatePhotoCars(dim) { for (const m of CAR.mats) m.color.setScalar(dim)
 
 /* ===== UI: layers, views, wall cut, time, lights, labels, info card, tour ===== */
 const TXT = { title: ['Les Palmiers Site 2 · Digital Twin', 'التوأم الرقمي · مصنع النخيل سايت 2'], layers: ['Layers', 'الطبقات'], views: ['Views', 'المشاهد'], wall: ['Wall height', 'ارتفاع الحوائط'], time: ['Time of day', 'الوقت'], lights: ['Lights', 'الإضاءة'], tour: ['Guided tour', 'جولة'], stop: ['Stop', 'إيقاف'],
-  roof: ['Roof', 'السقف'], equip: ['Equipment and racks', 'المعدات والأرفف'], people: ['People', 'الأفراد'], vehicles: ['Vehicles', 'المركبات'], trees: ['Trees', 'الأشجار'], labels: ['Labels', 'الأسماء'], help: ['Drag: rotate · Right-drag: move · Wheel: zoom · Click: details', 'سحب: دوران · سحب يمين: تحريك · العجلة: تكبير · نقرة: تفاصيل'] };
+  roof: ['Roof', 'السقف'], equip: ['Equipment and racks', 'المعدات والأرفف'], people: ['People', 'الأفراد'], vehicles: ['Vehicles', 'المركبات'], trees: ['Trees', 'الأشجار'], labels: ['Labels', 'الأسماء'], help: ['Drag: rotate · Right-drag: move · Wheel: zoom · Click: details', 'سحب: دوران · سحب يمين: تحريك · العجلة: تكبير · نقرة: تفاصيل'], lowg: ['Light graphics (slow PC)', 'رسومات خفيفة (جهاز بطيء)'] }; const QUAL2 = { low: false }; function setQuality2(low) { QUAL2.low = !!low; renderer.setPixelRatio(low ? 1 : Math.min(window.devicePixelRatio || 1, 2)); resize(); sun.castShadow = !low; scene.traverse(o => { if (o.material) { const ms = Array.isArray(o.material) ? o.material : [o.material]; for (const m of ms) m.needsUpdate = true; } }); }
 const tr = (k) => TXT[k][LANG === 'ar' ? 1 : 0];
 const LAYDEF = [['roof', true], ['equip', true], ['people', true], ['vehicles', true], ['trees', true], ['labels', true]];
 const LSTATE = {}; for (const [k, v] of LAYDEF) LSTATE[k] = v;
@@ -164292,9 +164292,9 @@ function buildUI() {
   $('top').innerHTML = `<span class="brand">SERVIER</span><span class="sub">${tr('title')}</span><span class="sp"></span><button class="btn" id="iobtn"></button><button class="btn" id="lgtbtn"></button><button class="btn" id="tourbtn">${tr('tour')}</button><button class="btn" id="langbtn">${LANG === 'ar' ? 'English' : 'عربي'}</button>`;
   $('lgtbtn').onclick = () => setLights(!LIGHTS_ON); $('iobtn').onclick = () => setInside(LSTATE.roof); $('langbtn').onclick = () => { LANG = LANG === 'ar' ? 'en' : 'ar'; document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr'; buildUI(); buildLabels(); }; $('tourbtn').onclick = () => { tour.on ? stopTour() : startTour(); };
   let h = `<h4>${tr('views')}</h4><div class="pre" id="views">` + VIEWS.map((v, i) => `<button data-i="${i}">${LANG === 'ar' ? v.ar : v.en}</button>`).join('') + `</div><h4>${tr('layers')}</h4>` + LAYDEF.map(([k]) => `<label class="chk"><input type="checkbox" id="c_${k}" ${LSTATE[k] ? 'checked' : ''}>${tr(k)}</label>`).join('');
-  h += `<h4>${tr('wall')} <span id="cutv" style="float:inline-end;text-transform:none"></span></h4><input type="range" id="cut" min="0.6" max="11" step="0.1" value="${CUT.h}" style="width:100%"><h4>${tr('time')} <span id="todv" style="float:inline-end"></span></h4><input type="range" id="tod" min="5" max="21" step="0.25" value="${TOD.h}" style="width:100%"><div style="font-size:11px;opacity:.7;margin-top:8px">${tr('help')}</div>`;
+  h += `<h4>${tr('wall')} <span id="cutv" style="float:inline-end;text-transform:none"></span></h4><input type="range" id="cut" min="0.6" max="11" step="0.1" value="${CUT.h}" style="width:100%"><h4>${tr('time')} <span id="todv" style="float:inline-end"></span></h4><input type="range" id="tod" min="5" max="21" step="0.25" value="${TOD.h}" style="width:100%"><label class="chk" style="margin-top:8px"><input type="checkbox" id="c_lowg" ${QUAL2.low ? 'checked' : ''}>${tr('lowg')}</label><div style="font-size:11px;opacity:.7;margin-top:8px">${tr('help')}</div>`;
   $('left').innerHTML = h; document.querySelectorAll('#views button').forEach(b => b.onclick = () => { stopTour(); const v = VIEWS[+b.dataset.i]; if (v.io !== undefined) setInside(!!v.io); goView(+b.dataset.i); });
-  for (const [k] of LAYDEF) $('c_' + k).onchange = (e) => { LSTATE[k] = e.target.checked; applyLayers(); };
+  for (const [k] of LAYDEF) $('c_' + k).onchange = (e) => { LSTATE[k] = e.target.checked; applyLayers(); }; $('c_lowg').onchange = (e) => setQuality2(e.target.checked);
   $('cut').oninput = (e) => { setCut(parseFloat(e.target.value)); if (CUT.h < 10.9 && LSTATE.roof) { LSTATE.roof = false; $('c_roof').checked = false; applyLayers(); } }; $('tod').oninput = (e) => setTime(parseFloat(e.target.value)); setCut(CUT.h); setTime(TOD.h); setLights(LIGHTS_ON); setInside(!LSTATE.roof);
 }
 const LABS = [];
@@ -164339,7 +164339,7 @@ boot().catch(e => { window.__fail(e); });
 <script>
 (function(){
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
-const VERSION='2026.12.16-2';
+const VERSION='2026.12.16-3';
 
 let LANGC='en', TH='light'; try{ LANGC=localStorage.getItem('sv_lang')||'en'; TH=localStorage.getItem('sv_th')||'light'; }catch(e){}
 const D={en:{site:'SITE',upd:'A new version is ready',updgo:'Update now',panel:'Panel',r_photos:'Photos',stairs:'Stairs',exitwalk:'Exit walk',ver:'Version',theme_l:'Dark background',theme_d:'Light background',welcome:'WELCOME TO',two:'Two sites in 3D',manuf:'Manufacturing',pack:'Packaging and warehouse',r_home:'Home',r_views:'Views',r_facts:'Facts',r_safety:'Safety',r_present:'Present',r_help:'Help',exitp:'EXIT PRESENTATION · Esc',lang:'FR',
@@ -164675,7 +164675,7 @@ function frameBody(){ try{ return frames[cur]&&frames[cur].contentDocument&&fram
 function syncPanelBtn(){ const b=frameBody(); $('#bPanel').classList.toggle('on',!!(b&&!b.classList.contains('lp-off'))); }
 $('#bPanel').onclick=()=>{ const b=frameBody(); if(!b) return; b.classList.toggle('lp-off'); syncPanelBtn(); };
 function syncRail(){ const pb=$('#rail button[data-act="photos"]'); let has=false; try{ has=!!(frames[cur]&&frames[cur].contentWindow.openGallery&&frames[cur].contentWindow.APP); }catch(e){} pb.hidden=!has; syncPanelBtn(); }
-window.__twFrameInit=(w)=>{ try{ hookFrame(w); w.__wpadText&&w.__wpadText(tr('stairs'),tr('exitwalk')); ['pointerdown','keydown','wheel'].forEach(ev=>w.addEventListener(ev,()=>{lastInput=Date.now();},{capture:true,passive:true})); }catch(e){} };
+window.__twFrameInit=(w)=>{ try{ hookFrame(w); w.__trSearch=(x)=>TTx(x,LANGC); w.__wpadText&&w.__wpadText(tr('stairs'),tr('exitwalk')); ['pointerdown','keydown','wheel'].forEach(ev=>w.addEventListener(ev,()=>{lastInput=Date.now();},{capture:true,passive:true})); }catch(e){} };
 setInterval(syncRail,1000);
 // ---- updates
 let swReg=null, pendingV='', lastInput=Date.now(), hadCtl=false;
