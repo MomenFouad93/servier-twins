@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#242269"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Digital Twins"><meta name="app-version" content="2026.12.16-1"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Servier Egypt · Digital Twins</title>
 <style>
 :root{--navy:#242269;--navy2:#1B1A4F;--coral:#F55B41;--cyan:#47BFD9;--gold:#FDC300;--green:#91C361;--ink:#0f1033;--glass:rgba(16,18,60,.72);--line:rgba(255,255,255,.14);--rail:64px;--drawer:340px}
@@ -98,6 +98,43 @@ body[data-th=dark] #land .card .t b{color:#fff}
 body[data-th=dark] #land .card .t small{color:rgba(255,255,255,.78)}
 #helpbody{display:block}
 @media (max-width:900px){.cards{grid-template-columns:1fr}#land .hdr,#land .hero,#land .ftr{padding-left:22px;padding-right:22px}:root{--drawer:300px}}
+
+/* ===== 2026-12 release: readability, tablet / phone layout, updates ===== */
+#rail .logo{background:none;width:40px;height:40px;margin-bottom:8px}
+#rail .logo svg{width:30px;height:30px}
+#rail button{width:52px;height:52px;font-size:10px}
+#rail button[hidden]{display:none}
+#topbar .tb{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;border-radius:14px;padding:0 14px;height:46px;font-size:13px;font-weight:600;line-height:1;font-family:inherit;letter-spacing:.3px;cursor:pointer}
+#topbar .tb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#topbar .tb.on{border-color:rgba(245,91,65,.8);box-shadow:inset 0 0 0 1px rgba(245,91,65,.5)}
+.seg button{min-height:38px}
+#drawer{background:rgba(20,22,70,.94)}
+@media (min-width:701px){#drawer .dh{margin-top:64px}}
+#ver{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:11px;letter-spacing:1px;opacity:.55;pointer-events:none}
+#helpver{display:block;margin-top:8px;opacity:.6;font-size:11px}
+#upd{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(140%);z-index:60;display:flex;align-items:center;gap:12px;background:#242269;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:10px 12px 10px 18px;box-shadow:0 12px 36px rgba(0,0,0,.35);font-size:14px;transition:transform .3s,opacity .3s;max-width:calc(100vw - 24px);opacity:0;visibility:hidden;pointer-events:none}
+#upd.on{transform:translateX(-50%);opacity:1;visibility:visible;pointer-events:auto}
+#upd button{border:0;border-radius:10px;padding:9px 14px;font-size:13px;font-weight:700;line-height:1;font-family:inherit;cursor:pointer}
+#upd .go{background:#F55B41;color:#fff}#upd .no{background:rgba(255,255,255,.14);color:#fff}
+body:not(.shell-ready) #land .card{opacity:.55;cursor:progress}
+@media (max-width:1279px){#subt{display:none}}
+@media (max-width:960px){#status{top:auto;bottom:84px;right:auto;left:calc(50% + var(--rail)/2);transform:translateX(-50%)}#topbar .tb span{display:none}#topbar .tb{padding:0 12px}}
+@media (max-width:700px){
+ :root{--rail:0px;--drawer:100vw}
+ #rail{top:auto;right:0;width:auto;height:calc(62px + env(safe-area-inset-bottom));padding:0 4px env(safe-area-inset-bottom);flex-direction:row;justify-content:space-around;border-right:0;border-top:1px solid var(--line);gap:0}
+ #rail .logo,#rail .sp{display:none}
+ #rail button{width:56px;height:56px}
+ #rail button.on{box-shadow:inset 0 3px 0 var(--coral)}
+ #stage{left:0;bottom:calc(62px + env(safe-area-inset-bottom))}
+ #drawer{left:0;right:0;width:auto;top:auto;height:64%;bottom:calc(62px + env(safe-area-inset-bottom));transform:translateY(120%);border-radius:18px 18px 0 0;border-right:0;border-top:1px solid var(--line)}
+ #topbar{left:8px;top:8px;gap:6px}
+ .seg{padding:3px}.seg button{padding:8px 11px;font-size:13px}.seg button small{display:none}
+ #topbar .tb{height:44px}
+ #help{left:8px;right:8px;bottom:76px;max-width:none}
+ #status{bottom:140px;left:50%}
+ #upd{bottom:76px}
+ body.present #stage{bottom:0}
+}
 </style></head><body>
 <div id="land"><div class="tools"><button id="bTheme" type="button" aria-label="Theme"><span data-i="theme">Dark background</span></button><button id="bLang" type="button" aria-label="Language">FR</button></div><div class="lw">
   <svg class="lg" viewBox="0 0 420 120" role="img" aria-label="Servier moved by you"><text x="8" y="70" font-family="Century Gothic,'Segoe UI',Arial,sans-serif" font-weight="700" font-size="74" textLength="320" lengthAdjust="spacingAndGlyphs" class="lgt">SERVIER</text><g transform="translate(364,28)" fill="#F55B41"><polygon points="0,-17 4.2,-9 12,-12 9,-4.2 17,0 9,4.2 12,12 4.2,9 0,17 -4.2,9 -12,12 -9,4.2 -17,0 -9,-4.2 -12,-12 -4.2,-9"/></g><text x="168" y="106" text-anchor="middle" font-family="Century Gothic,'Segoe UI',Arial,sans-serif" font-style="italic" font-size="26" fill="#F55B41">moved by you</text></svg>
@@ -108,14 +145,16 @@ body[data-th=dark] #land .card .t small{color:rgba(255,255,255,.78)}
     <button class="card" data-site="1"><span class="n">1</span><span class="t"><b>Acacia</b><small data-i="manuf">Manufacturing</small></span><span class="go">&#8594;</span></button>
     <button class="card" data-site="2"><span class="n">2</span><span class="t"><b>Les Palmiers</b><small data-i="pack">Packaging and warehouse</small></span><span class="go">&#8594;</span></button>
   </div>
-</div></div>
+</div><div id="ver">v2026.12.16-1</div></div>
+<div id="upd" role="status"><span data-i="upd">A new version is ready</span><button class="go" id="updGo" type="button" data-i="updgo">Update now</button><button class="no" id="updNo" type="button" aria-label="Later">&#10005;</button></div>
 <div id="app">
   <div id="rail">
-    <div class="logo">S</div>
+    <div class="logo" title="Servier"><svg viewBox="-20 -20 40 40" aria-hidden="true"><polygon fill="#F55B41" points="0,-17 4.2,-9 12,-12 9,-4.2 17,0 9,4.2 12,12 4.2,9 0,17 -4.2,9 -12,12 -9,4.2 -17,0 -9,-4.2 -12,-12 -4.2,-9"/></svg></div>
     <button data-act="home" title="Home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg><span data-i="r_home">Home</span></button>
     <button data-act="views" title="Camera views"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-i="r_views">Views</span></button>
     <button data-act="facts" title="Site facts"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span data-i="r_facts">Facts</span></button>
     <button data-act="safety" title="Safety systems"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-i="r_safety">Safety</span></button>
+    <button data-act="photos" title="Site photos" hidden><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 8"/></svg><span data-i="r_photos">Photos</span></button>
     <div class="sp"></div>
     <button data-act="present" title="Presentation mode (P)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg><span data-i="r_present">Present</span></button>
     <button data-act="help" title="Help (?)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/></svg><span data-i="r_help">Help</span></button>
@@ -123,7 +162,7 @@ body[data-th=dark] #land .card .t small{color:rgba(255,255,255,.78)}
   <div id="drawer"><div class="dh"><span id="dtitle">VIEWS</span><button id="dclose">×</button></div><div class="db" id="dbody"></div></div>
   <div id="topbar">
     <div class="seg"><button data-site="1">Acacia <small>SITE 1</small></button><button data-site="2">Les Palmiers <small>SITE 2</small></button></div>
-    <div class="pill" id="subt">Manufacturing · 6th of October City</div>
+    <button class="tb" id="bPanel" type="button" title="Show or hide the scene panel"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="#242269"/><circle cx="15" cy="12" r="2" fill="#242269"/><circle cx="8" cy="18" r="2" fill="#242269"/></svg><span data-i="panel">Panel</span></button><div class="pill" id="subt">Manufacturing · 6th of October City</div>
   </div>
   <div id="stage"><div id="loadcover"><div class="t" id="loadt">LOADING ACACIA</div><div class="bar"><i></i></div></div></div>
   <div id="help"><span id="helpbody"></span></div><div id="help_old" style="display:none"><b>Shortcuts</b><br><kbd>1</kbd> Acacia &nbsp; <kbd>2</kbd> Les Palmiers &nbsp; <kbd>V</kbd> views &nbsp; <kbd>F</kbd> facts &nbsp; <kbd>P</kbd> presentation mode &nbsp; <kbd>Esc</kbd> close<br>
@@ -81003,13 +81042,13 @@ function applyOrbit() {
   camera.position.set(o.target.x + o.dist * ce * Math.sin(o.az), o.target.y + o.dist * Math.sin(o.el), o.target.z + o.dist * ce * Math.cos(o.az)); camera.lookAt(o.target);
 }
 (function bindOrbit() {
-  let drag = null, pts = new Map(), pinch = 0;
-  canvas.addEventListener('pointerdown', e => { if (view.mode === 'walk' && document.pointerLockElement) return; canvas.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); drag = { x: e.clientX, y: e.clientY, btn: e.button, moved: 0, shift: e.shiftKey }; if (pts.size === 2) { const a = [...pts.values()]; pinch = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); } });
+  let drag = null, pts = new Map(), pinch = 0, mid = null;
+  canvas.addEventListener('pointerdown', e => { if (view.mode === 'walk' && document.pointerLockElement) return; canvas.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); drag = { x: e.clientX, y: e.clientY, btn: e.button, moved: 0, shift: e.shiftKey }; if (pts.size === 2) { const a = [...pts.values()]; pinch = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); mid = [(a[0][0] + a[1][0]) / 2, (a[0][1] + a[1][1]) / 2]; } });
   canvas.addEventListener('pointermove', e => {
     if (!pts.has(e.pointerId)) return; const prev = pts.get(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
     const dx = e.clientX - prev[0], dy = e.clientY - prev[1]; if (drag) drag.moved += Math.abs(dx) + Math.abs(dy);
     if (view.mode === 'walk' || view.mode === 'tour') return;
-    if (pts.size === 2) { const a = [...pts.values()]; const d = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); orbit.dist = clamp(orbit.dist * (pinch / d), 4, 330); pinch = d; return; }
+    if (pts.size === 2) { const a = [...pts.values()]; const d = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); orbit.dist = clamp(orbit.dist * (pinch / d), 4, 330); pinch = d; const m2 = [(a[0][0] + a[1][0]) / 2, (a[0][1] + a[1][1]) / 2]; if (mid) { const k = orbit.dist * 0.0018; const right = new T.Vector3().setFromMatrixColumn(camera.matrix, 0); const fwd = new T.Vector3().crossVectors(camera.up, right).setY(0).normalize(); orbit.target.addScaledVector(right, -(m2[0] - mid[0]) * k).addScaledVector(fwd, (m2[1] - mid[1]) * k); } mid = m2; return; }
     if (drag && (drag.btn === 2 || drag.btn === 1 || drag.shift)) { const k = orbit.dist * 0.0018; const right = new T.Vector3().setFromMatrixColumn(camera.matrix, 0); const fwd = new T.Vector3().crossVectors(camera.up, right).setY(0).normalize(); orbit.target.addScaledVector(right, -dx * k).addScaledVector(fwd, dy * k); }
     else { orbit.az -= dx * 0.006; orbit.el = clamp(orbit.el + dy * 0.006, 0.03, 1.55); }
   });
@@ -82374,9 +82413,9 @@ addEventListener('keydown', (e) => {
   if (e.code === 'Escape' && view.mode === 'walk') setMode('orbit');
 });
 addEventListener('keyup', (e) => { walk.keys[e.code] = false; });
-canvas.addEventListener('pointerdown', (e) => { if (view.mode === 'tour') setMode('orbit'); if (view.mode === 'walk' && canvas.requestPointerLock) { try { canvas.requestPointerLock(); } catch (x) { } } });
+canvas.addEventListener('pointerdown', (e) => { if (view.mode === 'tour') setMode('orbit'); if (view.mode === 'walk' && e.pointerType === 'mouse' && canvas.requestPointerLock) { try { canvas.requestPointerLock(); } catch (x) { } } });
 document.addEventListener('mousemove', (e) => { if (view.mode === 'walk' && document.pointerLockElement === canvas) { walk.yaw -= e.movementX * 0.0022; walk.pitch = clamp(walk.pitch - e.movementY * 0.0022, -1.3, 1.3); } });
-canvas.addEventListener('pointermove', (e) => { if (view.mode === 'walk' && !document.pointerLockElement && e.buttons) { walk.yaw -= (e.movementX || 0) * 0.004; walk.pitch = clamp(walk.pitch - (e.movementY || 0) * 0.004, -1.3, 1.3); } });
+const WLP = {}; canvas.addEventListener('pointermove', (e) => { if (view.mode === 'walk' && !document.pointerLockElement && e.buttons) { const o = WLP[e.pointerId]; WLP[e.pointerId] = [e.clientX, e.clientY]; if (!o) return; walk.yaw -= (e.clientX - o[0]) * 0.004; walk.pitch = clamp(walk.pitch - (e.clientY - o[1]) * 0.004, -1.3, 1.3); } }); const wlpEnd = (e) => { delete WLP[e.pointerId]; }; canvas.addEventListener('pointerup', wlpEnd); canvas.addEventListener('pointercancel', wlpEnd);
 /* ---------- picking & cards ---------- */
 const ray = new T.Raycaster(); const ndc = new T.Vector2(); let CUR = null; let HL = null;
 const visibleDeep = (o) => { while (o) { if (!o.visible) return false; o = o.parent; } return true; };
@@ -82644,10 +82683,10 @@ const VIEWS = [
   { k: 'v_fire', pre: 'p_all', labels: 0, lay: { l_fire: 1, l_exit: 1, l_traf: 1 }, o: [22, 1, 14, 0.8, 0.9, 100] },
   { k: 'w_corr', pre: 'p_all', walk: [12.6, 8.3, 'gf', Math.PI / 2] },
   { k: 'w_gran', pre: 'p_all', walk: [13.3, 4.9, 'gf', 1.58] },
-  { k: 'w_comp', pre: 'p_all', walk: [30.4, 6.4, 'gf', 0.7] },
-  { k: 'w_qc', pre: 'p_ff', walk: [31, 31.3, 'ff', 0.8] },
-  { k: 'w_dir', pre: 'p_ff', walk: [3.2, 3.5, 'ff', 1.57] },
-  { k: 'w_adm', pre: 'p_all', walk: [-21.0, 2.0, 'out', 0.4] }
+  { k: 'w_comp', pre: 'p_all', walk: [30.4, 6.4, 'gf', 2.275] },
+  { k: 'w_qc', pre: 'p_ff', walk: [31, 31.3, 'ff', 1.836] },
+  { k: 'w_dir', pre: 'p_ff', walk: [4.2, 6.0, 'ff', -2.573] },
+  { k: 'w_adm', pre: 'p_all', walk: [-16.5, -6.5, 'out', -0.46] }
 ];
 const VT = { on: false, t: 0, from: null, to: null };
 function goView(i) { if (typeof DRIVE !== 'undefined') DRIVE.on = false;
@@ -163685,13 +163724,13 @@ function applyOrbit() {
   camera.position.set(o.target.x + o.dist * ce * Math.sin(o.az), o.target.y + o.dist * Math.sin(o.el), o.target.z + o.dist * ce * Math.cos(o.az)); camera.lookAt(o.target);
 }
 (function bindOrbit() {
-  let drag = null, pts = new Map(), pinch = 0;
-  canvas.addEventListener('pointerdown', e => { if (view.mode === 'walk' && document.pointerLockElement) return; canvas.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); drag = { x: e.clientX, y: e.clientY, btn: e.button, moved: 0, shift: e.shiftKey }; if (pts.size === 2) { const a = [...pts.values()]; pinch = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); } });
+  let drag = null, pts = new Map(), pinch = 0, mid = null;
+  canvas.addEventListener('pointerdown', e => { if (view.mode === 'walk' && document.pointerLockElement) return; canvas.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); drag = { x: e.clientX, y: e.clientY, btn: e.button, moved: 0, shift: e.shiftKey }; if (pts.size === 2) { const a = [...pts.values()]; pinch = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); mid = [(a[0][0] + a[1][0]) / 2, (a[0][1] + a[1][1]) / 2]; } });
   canvas.addEventListener('pointermove', e => {
     if (!pts.has(e.pointerId)) return; const prev = pts.get(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
     const dx = e.clientX - prev[0], dy = e.clientY - prev[1]; if (drag) drag.moved += Math.abs(dx) + Math.abs(dy);
     if (view.mode === 'walk' || view.mode === 'tour') return;
-    if (pts.size === 2) { const a = [...pts.values()]; const d = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); orbit.dist = clamp(orbit.dist * (pinch / d), 4, 330); pinch = d; return; }
+    if (pts.size === 2) { const a = [...pts.values()]; const d = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); orbit.dist = clamp(orbit.dist * (pinch / d), 4, 330); pinch = d; const m2 = [(a[0][0] + a[1][0]) / 2, (a[0][1] + a[1][1]) / 2]; if (mid) { const k = orbit.dist * 0.0018; const right = new T.Vector3().setFromMatrixColumn(camera.matrix, 0); const fwd = new T.Vector3().crossVectors(camera.up, right).setY(0).normalize(); orbit.target.addScaledVector(right, -(m2[0] - mid[0]) * k).addScaledVector(fwd, (m2[1] - mid[1]) * k); } mid = m2; return; }
     if (drag && (drag.btn === 2 || drag.btn === 1 || drag.shift)) { const k = orbit.dist * 0.0018; const right = new T.Vector3().setFromMatrixColumn(camera.matrix, 0); const fwd = new T.Vector3().crossVectors(camera.up, right).setY(0).normalize(); orbit.target.addScaledVector(right, -dx * k).addScaledVector(fwd, dy * k); }
     else { orbit.az -= dx * 0.006; orbit.el = clamp(orbit.el + dy * 0.006, 0.03, 1.55); }
   });
@@ -164287,13 +164326,14 @@ boot().catch(e => { window.__fail(e); });
 <script>
 (function(){
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const VERSION='2026.12.16-1';
 
 let LANGC='en', TH='light'; try{ LANGC=localStorage.getItem('sv_lang')||'en'; TH=localStorage.getItem('sv_th')||'light'; }catch(e){}
-const D={en:{theme_l:'Dark background',theme_d:'Light background',welcome:'WELCOME TO',two:'Two sites in 3D',manuf:'Manufacturing',pack:'Packaging and warehouse',r_home:'Home',r_views:'Views',r_facts:'Facts',r_safety:'Safety',r_present:'Present',r_help:'Help',exitp:'EXIT PRESENTATION · Esc',lang:'FR',
+const D={en:{upd:'A new version is ready',updgo:'Update now',panel:'Panel',r_photos:'Photos',stairs:'Stairs',exitwalk:'Exit walk',ver:'Version',theme_l:'Dark background',theme_d:'Light background',welcome:'WELCOME TO',two:'Two sites in 3D',manuf:'Manufacturing',pack:'Packaging and warehouse',r_home:'Home',r_views:'Views',r_facts:'Facts',r_safety:'Safety',r_present:'Present',r_help:'Help',exitp:'EXIT PRESENTATION · Esc',lang:'FR',
  s1:'Manufacturing · 6th of October City',s2:'Packaging and warehouse · 6th of October City',ld1:'LOADING ACACIA',ld2:'LOADING LES PALMIERS',ready:'ready',slow:'Scene is slow to start - check WebGL / hardware acceleration',
  tv:'CAMERA VIEWS',tf:'SITE FACTS',ts:'SAFETY SYSTEMS',loading:'Scene is still loading…',walk:'WALK',cam:'CAMERA',jump:'JUMP TO',pres:'Presentation mode · Esc to exit',
  help:'<b>Shortcuts</b><br><kbd>1</kbd> Acacia &nbsp; <kbd>2</kbd> Les Palmiers &nbsp; <kbd>V</kbd> views &nbsp; <kbd>F</kbd> facts &nbsp; <kbd>P</kbd> presentation mode &nbsp; <kbd>Esc</kbd> close<br>Inside the 3D scene: drag to orbit, wheel to zoom, right-drag to pan. Orbit / Walk / Tour / Plan modes, layers, wall height, time of day and lights are in the scene\'s own panels. The scene panels are in English or Arabic.<br>If a scene stays black: open this file by double-clicking it in Chrome or Edge (not from Teams, Outlook or OneDrive preview) and make sure hardware acceleration is on.'},
-fr:{theme_l:'Fond sombre',theme_d:'Fond clair',welcome:'BIENVENUE AU',two:'Deux sites en 3D',manuf:'Fabrication',pack:'Conditionnement et entrepôt',r_home:'Accueil',r_views:'Vues',r_facts:'Infos',r_safety:'Sécurité',r_present:'Présenter',r_help:'Aide',exitp:'QUITTER LA PRÉSENTATION · Échap',lang:'EN',
+fr:{upd:'Une nouvelle version est prête',updgo:'Mettre à jour',panel:'Panneau',r_photos:'Photos',stairs:'Escalier',exitwalk:'Quitter la marche',ver:'Version',theme_l:'Fond sombre',theme_d:'Fond clair',welcome:'BIENVENUE AU',two:'Deux sites en 3D',manuf:'Fabrication',pack:'Conditionnement et entrepôt',r_home:'Accueil',r_views:'Vues',r_facts:'Infos',r_safety:'Sécurité',r_present:'Présenter',r_help:'Aide',exitp:'QUITTER LA PRÉSENTATION · Échap',lang:'EN',
  s1:'Fabrication · Ville du 6 Octobre',s2:'Conditionnement et entrepôt · Ville du 6 Octobre',ld1:'CHARGEMENT D\'ACACIA',ld2:'CHARGEMENT DE LES PALMIERS',ready:'prêt',slow:'La scène démarre lentement - vérifiez WebGL / l\'accélération matérielle',
  tv:'VUES CAMÉRA',tf:'FICHE DU SITE',ts:'SYSTÈMES DE SÉCURITÉ',loading:'La scène charge encore…',walk:'VISITE À PIED',cam:'CAMÉRA',jump:'ALLER À',pres:'Mode présentation · Échap pour quitter',
  help:'<b>Raccourcis</b><br><kbd>1</kbd> Acacia &nbsp; <kbd>2</kbd> Les Palmiers &nbsp; <kbd>V</kbd> vues &nbsp; <kbd>F</kbd> infos &nbsp; <kbd>P</kbd> mode présentation &nbsp; <kbd>Échap</kbd> fermer<br>Dans la scène 3D : glisser pour tourner, molette pour zoomer, clic droit pour déplacer. Les modes Orbite / Marche / Visite / Plan, les calques, la hauteur des murs, l\'heure et les lumières sont dans les panneaux de la scène, qui restent en anglais ou en arabe.<br>Si la scène reste noire : ouvrez ce fichier par double-clic dans Chrome ou Edge (pas depuis Teams, Outlook ou l\'aperçu OneDrive) et vérifiez que l\'accélération matérielle est activée.'}};
@@ -164315,7 +164355,67 @@ button,.seg button,.pre button{border-radius:10px!important}
 input[type=range]{accent-color:#F55B41}
 #cap{font-family:inherit!important;border-radius:14px!important;background:rgba(16,18,60,.8)!important}
 body.present #left,body.present #bottom,body.present #top,body.present #labels,body.present #help{display:none!important}
-</style>`;
+#left,#card,#timebox,#mini,#help{color:#fff!important}
+.hud.panel,#timebox,#mini,#card,#help,#left{background:rgba(20,22,70,.9)!important;-webkit-backdrop-filter:blur(12px)}
+#left h4{opacity:1!important}
+#left .chk{color:#fff;padding:4px 2px}
+#rooms small{color:rgba(255,255,255,.7);opacity:1!important}
+#rooms div:hover{background:rgba(255,255,255,.12)!important}
+.optrow b{color:#FDC300!important}
+#card h3,#card .ct,#help h2{color:#fff!important}
+#card td{border-bottom-color:rgba(255,255,255,.14)!important}
+#card td:first-child{opacity:.7!important}
+#card .x{color:#fff!important;opacity:.85!important;background:none}
+#help kbd{background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.3)!important;color:#fff}
+#search{background:#fff;color:#242269;border:0!important;min-height:36px}
+#left::-webkit-scrollbar{width:6px}#left::-webkit-scrollbar-thumb{background:rgba(255,255,255,.25);border-radius:3px}
+#left .pre button{min-height:32px}
+body.lp-off #left{display:none!important}
+#gallery{z-index:70!important}
+#cap{max-width:min(620px,calc(100% - 32px))!important}
+#wpad{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:25;display:none;align-items:flex-end;gap:14px;touch-action:none;-webkit-user-select:none;user-select:none}
+#wpad.on{display:flex}
+#wpad .x{display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(2,54px);gap:6px}
+#wpad button{width:54px;height:54px;border:1px solid rgba(255,255,255,.3);border-radius:14px;background:rgba(20,22,70,.82);color:#fff;font:700 20px/1 "Century Gothic","Segoe UI",sans-serif;cursor:pointer;touch-action:none;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+#wpad button:active,#wpad button.dn{background:#F55B41;border-color:#F55B41}
+#wpad .side{display:flex;flex-direction:column;gap:6px}
+#wpad .side button{width:auto;min-width:86px;padding:0 12px;font-size:13px;height:54px}
+#wpad .u{grid-column:2;grid-row:1}#wpad .l{grid-column:1;grid-row:2}#wpad .d{grid-column:2;grid-row:2}#wpad .r{grid-column:3;grid-row:2}
+body.present #wpad{bottom:22px}
+@media (min-width:600px) and (max-width:1099px){#wpad{bottom:74px}}
+@media (max-width:899px){#top{top:64px!important}#left,#card{top:118px!important}#hint{top:118px!important}#left{max-height:calc(100% - 210px)!important}}
+@media (max-width:599px){
+ #top{top:auto!important;bottom:8px!important;left:8px!important;right:8px!important;flex-wrap:wrap;justify-content:center;gap:5px!important;padding:5px!important}
+ #top .btn,#top .seg button{padding:7px 9px!important;font-size:12px!important}
+ #bottom{display:none!important}
+ #left{top:64px!important;left:8px!important;right:8px!important;width:auto!important;max-height:calc(100% - 190px)!important}
+ #card{top:64px!important;left:8px!important;right:8px!important;width:auto!important;max-height:calc(100% - 190px);overflow:auto}
+ #hint{top:64px!important;max-width:calc(100% - 24px);white-space:normal;text-align:center}
+ #cap{bottom:120px!important}
+ #wpad{bottom:110px}
+ #wpad .x{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px)}#wpad button{width:48px;height:48px}#wpad .side button{height:48px;min-width:70px}
+}
+</style><script>
+(function(){
+function pad(){
+ if(document.getElementById('wpad')) return;
+ var P=document.createElement('div'); P.id='wpad';
+ P.innerHTML='<div class="x"><button class="u" data-k="KeyW" aria-label="Forward">&#9650;</button><button class="l" data-k="KeyA" aria-label="Left">&#9664;</button><button class="d" data-k="KeyS" aria-label="Back">&#9660;</button><button class="r" data-k="KeyD" aria-label="Right">&#9654;</button></div><div class="side"><button data-k="KeyE" data-tap="1" class="st">Stairs</button><button data-k="Escape" data-tap="1" class="ex">Exit walk</button></div>';
+ document.body.appendChild(P);
+ function key(t,code){ var k=code==='Escape'?'Escape':code.slice(3).toLowerCase(); window.dispatchEvent(new KeyboardEvent(t,{code:code,key:k,bubbles:true})); }
+ P.querySelectorAll('button').forEach(function(b){ var c=b.dataset.k;
+  if(b.dataset.tap){ b.addEventListener('click',function(e){e.preventDefault();key('keydown',c);key('keyup',c);}); return; }
+  var on=false; function dn(e){ e.preventDefault(); if(e.pointerId!==undefined){try{b.setPointerCapture(e.pointerId);}catch(x){}} if(!on){on=true;b.classList.add('dn');key('keydown',c);} }
+  function up(){ if(on){on=false;b.classList.remove('dn');key('keyup',c);} }
+  b.addEventListener('pointerdown',dn); b.addEventListener('pointerup',up); b.addEventListener('pointercancel',up); b.addEventListener('lostpointercapture',up); b.addEventListener('contextmenu',function(e){e.preventDefault();});
+ });
+ window.__wpadText=function(st,ex){ P.querySelector('.st').textContent=st; P.querySelector('.ex').textContent=ex; };
+ setInterval(function(){ var A=window.APP; var w=!!(A&&A.view&&A.view.mode==='walk'); if(P.classList.contains('on')!==w){ P.classList.toggle('on',w); if(!w) P.querySelectorAll('button.dn').forEach(function(b){b.classList.remove('dn');}); } },250);
+}
+function init(){ if(window.innerWidth<900) document.body.classList.add('lp-off'); pad(); try{ if(window.parent&&window.parent.__twFrameInit) window.parent.__twFrameInit(window); }catch(e){} }
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+<\/script>`;
 const FACTS={1:`<div class="big"><div><b>4 920</b><span>m² SITE</span></div><div><b>1 483</b><span>m² PLANT</span></div><div><b>150</b><span>SPRINKLER HEADS (GF)</span></div><div><b>4</b><span>ASSEMBLY POINTS</span></div></div>
 <dl><dt>ROLE</dt><dd>Pharmaceutical manufacturing: granulation, blending, tablet compression, capsule filling, coating, solution preparation, QC laboratory.</dd>
 <dt>BUILDINGS</dt><dd>Gate house · parking · admin building · production plant (ground floor production, first-floor offices, technical level, roof plant) · services area (compressors, fire pump room, power station, workshop) · generator · transformer and MV room · boiler house · water tanks · tea area.</dd>
@@ -164358,7 +164458,7 @@ let cur=0, drawer='', frames={};
 function siteHtml(n){return document.getElementById('s'+n).textContent.replace(/<\\\/script/g,'</script').replace('</head>',SKIN+'</head>');}
 function ensure(n,cb){ if(frames[n]){cb&&cb();return;} const f=document.createElement('iframe'); f.id='fr'+n; f.setAttribute('allow','fullscreen'); frames[n]=f; $('#stage').appendChild(f); $('#loadt').textContent=SITES[n].load; $('#loadcover').classList.add('on');
   f.srcdoc=siteHtml(n); const t0=performance.now(); const poll=setInterval(()=>{ try{ const w=f.contentWindow; if(w&&w.__ready&&w.APP){clearInterval(poll); $('#loadcover').classList.remove('on'); status(SITES[n].name+' '+tr('ready')+' · '+Math.round((performance.now()-t0)/100)/10+' s'); cb&&cb();} if(performance.now()-t0>90000){clearInterval(poll); $('#loadcover').classList.remove('on'); status(tr('slow'));} }catch(e){} },300); }
-function show(n){ cur=n; $$('.seg button').forEach(b=>b.classList.toggle('on',+b.dataset.site===n)); $('#subt').textContent=SITES[n].sub; Object.values(frames).forEach(f=>{f.classList.remove('on'); try{f.contentWindow.__paused=true;}catch(e){}}); ensure(n,()=>{ frames[n].classList.add('on'); try{frames[n].contentWindow.__paused=false;}catch(e){} frames[n].focus(); if(drawer) openDrawer(drawer); }); if(frames[n]){ frames[n].classList.add('on'); try{frames[n].contentWindow.__paused=false;}catch(e){} } }
+function show(n){ cur=n; $$('.seg button').forEach(b=>b.classList.toggle('on',+b.dataset.site===n)); $('#subt').textContent=SITES[n].sub; Object.values(frames).forEach(f=>{f.classList.remove('on'); try{f.contentWindow.__paused=true;}catch(e){}}); ensure(n,()=>{ frames[n].classList.add('on'); try{frames[n].contentWindow.__paused=false;}catch(e){} frames[n].focus(); if(drawer) openDrawer(drawer); syncRail(); }); if(frames[n]){ frames[n].classList.add('on'); try{frames[n].contentWindow.__paused=false;}catch(e){} } }
 function enter(n){ $('#land').classList.add('off'); $('#app').classList.add('on'); show(n); }
 function status(t){ const s=$('#status'); s.textContent=t; s.classList.add('on'); clearTimeout(status.t); status.t=setTimeout(()=>s.classList.remove('on'),4000); }
 function app(){ try{ return frames[cur]&&frames[cur].contentWindow.APP; }catch(e){ return null; } }
@@ -164371,17 +164471,49 @@ function openDrawer(kind){ drawer=kind; $('#drawer').classList.add('on'); $$('#r
 }
 function closeDrawer(){ drawer=''; $('#drawer').classList.remove('on'); $$('#rail button').forEach(b=>b.classList.remove('on')); }
 function present(on){ document.body.classList.toggle('present',on); Object.values(frames).forEach(f=>{ try{ f.contentDocument.body.classList.toggle('present',on);}catch(e){} }); if(on){closeDrawer(); status(tr('pres'));} }
-function applyLang(){ document.documentElement.lang=LANGC; $$('[data-i]').forEach(e=>{ const k=e.dataset.i; if(k==='theme') e.textContent=tr(TH==='dark'?'theme_d':'theme_l'); else e.innerHTML=tr(k); }); $('#bLang').textContent=tr('lang'); $('#helpbody').innerHTML=tr('help'); if(cur){ $('#subt').textContent=SITES[cur].sub; if(drawer) openDrawer(drawer); } }
+function applyLang(){ document.documentElement.lang=LANGC; $$('[data-i]').forEach(e=>{ const k=e.dataset.i; if(k==='theme') e.textContent=tr(TH==='dark'?'theme_d':'theme_l'); else e.innerHTML=tr(k); }); $('#bLang').textContent=tr('lang'); $('#helpbody').innerHTML=tr('help')+'<span id="helpver">'+tr('ver')+' '+VERSION+'</span>'; if(typeof syncRail==='function'){ Object.values(frames).forEach(f=>{ try{ f.contentWindow.__wpadText&&f.contentWindow.__wpadText(tr('stairs'),tr('exitwalk')); }catch(e){} }); } if(cur){ $('#subt').textContent=SITES[cur].sub; if(drawer) openDrawer(drawer); } }
 function applyTheme(){ document.body.dataset.th=TH; applyLang(); }
 $('#bLang').onclick=()=>{ LANGC=LANGC==='en'?'fr':'en'; try{localStorage.setItem('sv_lang',LANGC);}catch(e){} applyLang(); };
 $('#bTheme').onclick=()=>{ TH=TH==='dark'?'light':'dark'; try{localStorage.setItem('sv_th',TH);}catch(e){} applyTheme(); };
 applyTheme();
 $$('#land .card').forEach(c=>c.onclick=()=>enter(+c.dataset.site));
 $$('.seg button').forEach(b=>b.onclick=()=>show(+b.dataset.site));
-$$('#rail button').forEach(b=>b.onclick=()=>{ const a=b.dataset.act; if(a==='home'){ $('#land').classList.remove('off'); closeDrawer(); return; } if(a==='present'){ present(true); return; } if(a==='help'){ $('#help').classList.toggle('on'); return; } if(drawer===a) closeDrawer(); else openDrawer(a); });
+$$('#rail button').forEach(b=>b.onclick=()=>{ const a=b.dataset.act; if(a==='home'){ $('#land').classList.remove('off'); closeDrawer(); return; } if(a==='present'){ present(true); return; } if(a==='help'){ $('#help').classList.toggle('on'); return; } if(a==='photos'){ try{ closeDrawer(); frames[cur].contentWindow.openGallery('photo'); }catch(e){} return; } if(drawer===a) closeDrawer(); else openDrawer(a); });
 $('#dclose').onclick=closeDrawer; $('#exitp').onclick=()=>present(false);
 function keys(e){ if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName)) return; const k=e.key; if(k==='Escape'){ if(document.body.classList.contains('present')) present(false); else closeDrawer(); $('#help').classList.remove('on'); } if($('#land').classList.contains('off')){ if(k==='1') show(1); if(k==='2') show(2); if(k==='v'||k==='V') drawer==='views'?closeDrawer():openDrawer('views'); if(k==='f'||k==='F') drawer==='facts'?closeDrawer():openDrawer('facts'); if(k==='p'||k==='P') present(!document.body.classList.contains('present')); } if(k==='?') $('#help').classList.toggle('on'); }
 window.addEventListener('keydown',keys);
+/* ===== 2026-12: panel toggle, photos, walk pad text, version + update ===== */
+function frameBody(){ try{ return frames[cur]&&frames[cur].contentDocument&&frames[cur].contentDocument.body; }catch(e){ return null; } }
+function syncPanelBtn(){ const b=frameBody(); $('#bPanel').classList.toggle('on',!!(b&&!b.classList.contains('lp-off'))); }
+$('#bPanel').onclick=()=>{ const b=frameBody(); if(!b) return; b.classList.toggle('lp-off'); syncPanelBtn(); };
+function syncRail(){ const pb=$('#rail button[data-act="photos"]'); let has=false; try{ has=!!(frames[cur]&&frames[cur].contentWindow.openGallery&&frames[cur].contentWindow.APP); }catch(e){} pb.hidden=!has; syncPanelBtn(); }
+window.__twFrameInit=(w)=>{ try{ w.__wpadText&&w.__wpadText(tr('stairs'),tr('exitwalk')); ['pointerdown','keydown','wheel'].forEach(ev=>w.addEventListener(ev,()=>{lastInput=Date.now();},{capture:true,passive:true})); }catch(e){} };
+setInterval(syncRail,1000);
+// ---- updates
+let swReg=null, pendingV='', lastInput=Date.now(), hadCtl=false;
+['pointerdown','keydown','wheel','touchstart'].forEach(ev=>addEventListener(ev,()=>{lastInput=Date.now();},{capture:true,passive:true}));
+function idleNow(){ if(document.body.classList.contains('present')) return false; const a=document.activeElement; if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)) return false; return !$('#land').classList.contains('off') && Date.now()-lastInput>4000; }
+function doReload(){ try{ const k='tw_reload_'+(pendingV||'x'); if(sessionStorage.getItem(k)) return false; sessionStorage.setItem(k,'1'); }catch(e){} location.reload(); return true; }
+function showUpd(){ $('#upd').classList.add('on'); }
+function offerUpdate(){ if(idleNow()&&doReload()) return; showUpd(); }
+$('#updGo').onclick=()=>{ try{ sessionStorage.removeItem('tw_reload_'+(pendingV||'x')); }catch(e){} location.reload(); };
+$('#updNo').onclick=()=>$('#upd').classList.remove('on');
+async function checkVersion(fromReturn){ try{ const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'}); if(!r.ok) return; const j=await r.json(); if(!j||!j.version||j.version===VERSION) return; pendingV=j.version;
+  if(swReg){ try{ await swReg.update(); }catch(e){} }
+  if(fromReturn&&!document.body.classList.contains('present')&&!$('#land').classList.contains('off')){ if(doReload()) return; }
+  setTimeout(()=>{ if(pendingV) offerUpdate(); },navigator.serviceWorker&&navigator.serviceWorker.controller?6000:0);
+ }catch(e){} }
+if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){
+ hadCtl=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(!hadCtl){ hadCtl=true; return; } pendingV=pendingV||'sw'; offerUpdate(); });
+ window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{ swReg=r; }).catch(()=>{}); });
+ setTimeout(()=>checkVersion(false),3000);
+ document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') checkVersion(true); });
+ window.addEventListener('focus',()=>checkVersion(false));
+ setInterval(()=>checkVersion(false),20*60*1000);
+}
+document.body.classList.add('shell-ready');
+
 // forward keys from the iframes (shortcuts only when not in walk mode)
 setInterval(()=>{ Object.values(frames).forEach(f=>{ try{ const w=f.contentWindow; if(w&&!w.__shellKeys){ w.__shellKeys=1; w.addEventListener('keydown',e=>{ if(['1','2','p','P','Escape','?','f','F','v','V'].includes(e.key)){ const A=w.APP; if(A&&A.view&&A.view.mode==='walk'&&e.key!=='Escape') return; keys(e);} }); } }catch(e){} }); },1000);
 })();
